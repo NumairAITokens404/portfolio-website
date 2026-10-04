@@ -56,7 +56,8 @@ const projects = [
       "A space-mission control dashboard with telemetry, crew and system monitoring, hazard panels, rover navigation, shuttle status, and an AI mission copilot powered by Google Gemini.",
     tags: ["React", "TypeScript", "Express", "Gemini AI"],
     accent: "from-blue-600 to-cyan-400",
-    demo: "https://astroguardianai.vercel.app",
+    image: "/projects/astroguardian-preview.png",
+    demo: "https://astroguardianai.vercel.app/",
     repo: "https://github.com/NumairAITokens404/AstrogaurdianAI.git",
   },
   {
@@ -65,6 +66,7 @@ const projects = [
       "An ML/CV pipeline for a Unity-based free-space optical communication test environment, detecting and tracking optical beacons through preprocessing, CNN classification, temporal verification, and Kalman tracking.",
     tags: ["Python", "OpenCV", "PyTorch", "FastAPI"],
     accent: "from-violet-600 to-fuchsia-400",
+    image: null,
     demo: null,
     repo: "https://github.com/sidnim12/fsoc-ml-cv.git",
   },
@@ -74,8 +76,19 @@ const projects = [
       "A Reddit-style internal social platform for CBIT/MGIT students with college-email access, community feeds, rooms, profiles, multiple post types, voting, direct messaging, and admin moderation.",
     tags: ["Next.js", "Supabase", "TypeScript", "Tailwind"],
     accent: "from-emerald-500 to-teal-300",
-    demo: "https://cics1.vercel.app",
+    image: "/projects/cics-preview.png",
+    demo: "https://cics1.vercel.app/",
     repo: "https://github.com/RamaChandra53/CICS.git",
+  },
+  {
+    title: "Vitalis",
+    description:
+      "A health assessment workspace that turns personal details, medical history, and lab readings into clear BMI and model-driven diabetes and heart-health insights.",
+    tags: ["React", "TypeScript", "Health Tech", "Machine Learning"],
+    accent: "from-rose-500 to-orange-300",
+    image: "/projects/vitalis-preview.png",
+    demo: "https://vitalis-numair-devs.vercel.app/",
+    repo: "https://github.com/NumairAITokens404/Hacktoberfest26.git",
   },
 ];
 
@@ -447,30 +460,53 @@ export default function Home() {
                 See all on GitHub <ArrowUpRight size={16} />
               </a>
             </div>
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            <div className="mt-14 grid gap-6 md:grid-cols-2">
               {projects.map(project => (
                 <article
                   key={project.title}
                   className="project-card group overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-[0_12px_35px_rgba(15,23,42,0.05)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_20px_48px_rgba(30,64,175,0.13)]"
                 >
                   <div
-                    className={`project-visual relative h-48 overflow-hidden bg-gradient-to-br ${project.accent}`}
+                    className={`project-visual relative aspect-[16/9] overflow-hidden bg-gradient-to-br ${project.accent}`}
                   >
-                    <div className="project-window absolute bottom-[-20px] left-7 right-7 h-32 rounded-t-[1.1rem] border border-white/30 bg-white/80 p-3 shadow-2xl backdrop-blur-sm transition duration-300 group-hover:translate-y-[-8px]">
-                      <div className="flex gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-red-300" />
-                        <span className="h-2 w-2 rounded-full bg-amber-300" />
-                        <span className="h-2 w-2 rounded-full bg-emerald-300" />
-                      </div>
-                      <div className="mt-4 grid grid-cols-[0.65fr_1fr] gap-2">
-                        <div className="rounded-md bg-slate-200/70" />
-                        <div className="space-y-2">
-                          <div className="h-2 w-3/4 rounded bg-slate-300/80" />
-                          <div className="h-2 w-full rounded bg-slate-200" />
-                          <div className="h-2 w-4/5 rounded bg-slate-200" />
+                    {project.image && project.demo ? (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block h-full w-full focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-blue-400"
+                        aria-label={`Open ${project.title} live demo`}
+                      >
+                        <img
+                          src={project.image}
+                          alt={`${project.title} website preview`}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.025]"
+                        />
+                        <span className="absolute inset-x-0 bottom-0 flex items-end justify-end bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent p-4 pt-14 text-xs font-bold uppercase tracking-[0.12em] text-white">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-950/70 px-3 py-1.5 backdrop-blur-md">
+                            Live preview <ExternalLink size={13} />
+                          </span>
+                        </span>
+                      </a>
+                    ) : (
+                      <div className="project-window absolute bottom-[-20px] left-7 right-7 h-32 rounded-t-[1.1rem] border border-white/30 bg-white/80 p-3 shadow-2xl backdrop-blur-sm transition duration-300 group-hover:translate-y-[-8px]">
+                        <div className="flex gap-1.5">
+                          <span className="h-2 w-2 rounded-full bg-red-300" />
+                          <span className="h-2 w-2 rounded-full bg-amber-300" />
+                          <span className="h-2 w-2 rounded-full bg-emerald-300" />
+                        </div>
+                        <div className="mt-4 grid grid-cols-[0.65fr_1fr] gap-2">
+                          <div className="rounded-md bg-slate-200/70" />
+                          <div className="space-y-2">
+                            <div className="h-2 w-3/4 rounded bg-slate-300/80" />
+                            <div className="h-2 w-full rounded bg-slate-200" />
+                            <div className="h-2 w-4/5 rounded bg-slate-200" />
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                   <div className="p-6">
                     <div className="mb-3 flex flex-wrap gap-2">
@@ -593,7 +629,7 @@ export default function Home() {
               </div>
               <form
                 onSubmit={handleSubmit}
-                className="rounded-[1.75rem] border border-slate-200 bg-[#f8faff] p-6 shadow-[0_15px_42px_rgba(30,64,175,0.06)] sm:p-8"
+                className="contact-form rounded-2xl border border-slate-200 bg-[#f8faff] p-5 shadow-[0_15px_42px_rgba(30,64,175,0.06)] sm:p-7"
               >
                 <div className="grid gap-5 sm:grid-cols-2">
                   <label className="field-label">
@@ -621,15 +657,15 @@ export default function Home() {
                   <textarea
                     required
                     name="message"
-                    rows={6}
+                    rows={5}
                     placeholder="Your message"
                     className="field-input resize-none"
                   />
                 </label>
-                <div className="mt-6 flex justify-end">
+                <div className="mt-6 flex justify-start sm:justify-end">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_12px_22px_rgba(37,99,235,0.2)] transition hover:-translate-y-0.5 hover:bg-blue-700"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-[0_12px_22px_rgba(37,99,235,0.2)] transition hover:-translate-y-0.5 hover:bg-blue-700 sm:w-auto"
                   >
                     {sent ? "Message sent" : "Send message"}{" "}
                     {sent ? <Check size={16} /> : <Send size={16} />}
