@@ -51,6 +51,16 @@ const additionalSkills = [
 
 const projects = [
   {
+    title: "Co-Charger",
+    description:
+      "An EV charging platform for India that brings public stations and community hosts onto one interactive map, with connector filters, saved places, range planning, and host-approved bookings that keep home addresses private until acceptance.",
+    tags: ["React", "Supabase", "MapLibre GL", "JavaScript"],
+    accent: "from-emerald-700 to-green-400",
+    image: "/projects/co-charger-preview.jpg",
+    demo: "https://co-charger-numair-devs.vercel.app/",
+    repo: "https://github.com/NumairAITokens404/Co-Charger.git",
+  },
+  {
     title: "AstroGuardian AI",
     description:
       "A space-mission control dashboard with telemetry, crew and system monitoring, hazard panels, rover navigation, shuttle status, and an AI mission copilot powered by Google Gemini.",
